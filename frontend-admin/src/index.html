@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>自然拼读通关游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-icon">
+                    <i class="fas fa-book-reader" aria-hidden="true"></i>
+                </div>
+                <div class="header-text">
+                    <h1>自然拼读通关游戏</h1>
+                    <p class="header-subtitle">通过趣味闯关，轻松掌握英语自然拼读</p>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-trophy" aria-hidden="true"></i>
+                        <span class="stat-value">5</span>
+                        <span class="stat-label">个关卡</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <span class="stat-value">10词</span>
+                        <span class="stat-label">每关</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-volume-up" aria-hidden="true"></i>
+                        <span class="stat-value">AI</span>
+                        <span class="stat-label">智能发音</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Home Screen -->
+        <div id="home-screen">
+            <div class="card">
+                <h2><i class="fas fa-list-ul" aria-hidden="true"></i> 选择关卡</h2>
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">点击下方卡片开始挑战</p>
+                <div id="level-grid" class="level-grid">
+                    <!-- Levels injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="hidden">
+            <div class="card">
+                <div class="game-header">
+                    <h3 id="game-level-title">Level Title</h3>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div class="header-right">
+                        <span id="progress-text" style="font-size: 0.9rem; color: var(--text-secondary);">1 / 10</span>
+                        <button id="btn-pronounce" class="pronounce-btn" title="听发音" aria-label="播放单词发音">
+                            <i class="fas fa-volume-up fa-lg" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="word-area">
+
+                    <div id="slots-container" class="slots-container">
+                        <!-- Slots injected by JS -->
+                    </div>
+
+                    <div id="letters-container" class="letters-container">
+                        <!-- Letters injected by JS -->
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="btn-reset" class="btn btn-secondary" aria-label="重置当前单词">
+                        <i class="fas fa-undo" aria-hidden="true"></i> 重置
+                    </button>
+                    <button id="btn-skip" class="btn btn-secondary" aria-label="跳过当前单词">
+                        <i class="fas fa-forward" aria-hidden="true"></i> 跳过此词
+                    </button>
+                    <button id="btn-next" class="btn btn-primary" aria-label="下一个单词">
+                        下一个 <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 1.5rem;"><i class="fas fa-trophy" aria-hidden="true"></i> 挑战完成!</h2>
+
+                <div class="results-container">
+                    <div class="result-list">
+                        <h3 style="color: var(--success-color);">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i> 正确单词
+                        </h3>
+                        <ul id="correct-list" class="word-list">
+                            <!-- List items injected by JS -->
+                        </ul>
+                    </div>
+                    <div class="result-list">
+                        <h3 style="color: var(--error-color);">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i> 错误/跳过
+                        </h3>
+                        <ul id="wrong-list" class="word-list">
+                            <!-- List items injected by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="btn-retry" class="btn btn-secondary" aria-label="重新闯关">
+                        <i class="fas fa-redo" aria-hidden="true"></i> 重新闯关
+                    </button>
+                    <button id="btn-new-game" class="btn btn-primary" aria-label="勇闯新关">
+                        <i class="fas fa-random" aria-hidden="true"></i> 勇闯新关
+                    </button>
+                    <button id="btn-home" class="btn btn-secondary" aria-label="返回首页">
+                        <i class="fas fa-home" aria-hidden="true"></i> 返回首页
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Components -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

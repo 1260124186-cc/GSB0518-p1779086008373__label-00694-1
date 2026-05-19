@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+    ports:
+      - "8081:80"
+    volumes:
+      - ./frontend-admin/src:/usr/share/nginx/html
+    restart: always
