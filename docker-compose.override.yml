@@ -1,0 +1,6 @@
+services:
+  web:
+    ports:
+      - "8081:80"
+    volumes:
+      - ./frontend-admin/src:/usr/share/nginx/html
