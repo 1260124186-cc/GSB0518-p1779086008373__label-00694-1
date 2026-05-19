@@ -1,8 +1,18 @@
+const getEnv = (key, fallback = '') => {
+    if (typeof window !== 'undefined' && window.__ENV && window.__ENV[key]) {
+        return window.__ENV[key];
+    }
+    if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env[key]) {
+        return import.meta.env[key];
+    }
+    if (typeof process !== 'undefined' && process.env && process.env[key]) {
+        return process.env[key];
+    }
+    return fallback;
+};
+
 export const CONFIG = {
-    // Note: In a real production environment, this key should not be exposed in the frontend code.
-    // It should be proxied through a backend service.
-    // For this specific demo requirement, we are using it directly.
-    API_KEY: '6349f7cd96e8485bb335021ce177981c.CsqDvURTG1dzZCu0',
+    API_KEY: getEnv('VITE_ZHIPU_API_KEY'),
     API_URL: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
 
     LEVELS: {

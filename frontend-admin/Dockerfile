@@ -1,14 +1,14 @@
-# Use a multi-arch supported base image
-FROM nginx:alpine
+FROM nginx:1.27.3-alpine
 
-# Copy custom nginx config
+ENV VITE_ZHIPU_API_KEY=""
+
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Copy static assets
 COPY src /usr/share/nginx/html
 
-# Expose port 80
+COPY docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
+
 EXPOSE 80
 
-# Start Nginx
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["/docker-entrypoint.sh"]
