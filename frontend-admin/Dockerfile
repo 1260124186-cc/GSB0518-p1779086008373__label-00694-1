@@ -1,14 +1,15 @@
-# Use a multi-arch supported base image
-FROM nginx:alpine
+FROM nginx:1.27-alpine
 
-# Copy custom nginx config
+RUN apk add --no-cache bash
+
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Copy static assets
 COPY src /usr/share/nginx/html
 
-# Expose port 80
+COPY docker-entrypoint.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
 EXPOSE 80
 
-# Start Nginx
+ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["nginx", "-g", "daemon off;"]
