@@ -1,5 +1,6 @@
 services:
-  web:
+  web-dev:
+    profiles: ["dev"]
     build:
       context: ./frontend-admin
       dockerfile: Dockerfile
@@ -7,4 +8,21 @@ services:
       - "8081:80"
     volumes:
       - ./frontend-admin/src:/usr/share/nginx/html
+    env_file:
+      - .env
+    entrypoint: ["/entrypoint.sh"]
+    command: ["nginx", "-g", "daemon off;"]
+    restart: unless-stopped
+
+  web-prod:
+    profiles: ["prod"]
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+    ports:
+      - "8081:80"
+    env_file:
+      - .env
+    entrypoint: ["/entrypoint.sh"]
+    command: ["nginx", "-g", "daemon off;"]
     restart: always
