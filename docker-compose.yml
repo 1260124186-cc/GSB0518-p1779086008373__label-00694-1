@@ -1,10 +1,26 @@
 services:
-  web:
+  web-dev:
     build:
       context: ./frontend-admin
       dockerfile: Dockerfile
+    profiles:
+      - dev
     ports:
       - "8081:80"
+    env_file:
+      - .env
     volumes:
       - ./frontend-admin/src:/usr/share/nginx/html
+    restart: always
+
+  web-prod:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+    profiles:
+      - prod
+    ports:
+      - "8081:80"
+    env_file:
+      - .env
     restart: always

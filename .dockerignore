@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.example
+.DS_Store
+node_modules
+npm-debug.log
+yarn-error.log
+README.md
+generate-env-js.sh
+frontend-admin/src/js/env.js
