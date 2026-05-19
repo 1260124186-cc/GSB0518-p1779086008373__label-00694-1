@@ -1,9 +1,6 @@
 export const CONFIG = {
-    // Note: In a real production environment, this key should not be exposed in the frontend code.
-    // It should be proxied through a backend service.
-    // For this specific demo requirement, we are using it directly.
-    API_KEY: '6349f7cd96e8485bb335021ce177981c.CsqDvURTG1dzZCu0',
-    API_URL: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
+    API_KEY: '__ZHIPU_API_KEY__',
+    API_URL: '__ZHIPU_API_URL__',
 
     LEVELS: {
         1: {

@@ -1,14 +1,12 @@
-# Use a multi-arch supported base image
-FROM nginx:alpine
+FROM nginx:1.26-alpine
 
-# Copy custom nginx config
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Copy static assets
+COPY entrypoint.sh /entrypoint.sh
 COPY src /usr/share/nginx/html
 
-# Expose port 80
+RUN chmod +x /entrypoint.sh
+
 EXPOSE 80
 
-# Start Nginx
+ENTRYPOINT ["/entrypoint.sh"]
 CMD ["nginx", "-g", "daemon off;"]
